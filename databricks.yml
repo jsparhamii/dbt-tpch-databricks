@@ -1,0 +1,14 @@
+bundle:
+  name: dbt-tpch-databricks
+
+include:
+  - resources/pipelines/*.yml
+  - resources/**/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://e2-demo-field-eng.cloud.databricks.com
+

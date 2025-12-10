@@ -1,0 +1,11 @@
+resources: 
+  schemas:
+    tpch_silver:
+      name: tpch_silver
+      catalog_name: jparham_dbt
+      comment: This schema was created by Databricks Asset Bundles.
+
+    tpch_gold:
+      name: tpch_gold
+      catalog_name: jparham_dbt
+      comment: This schema was created by Databricks Asset Bundles.

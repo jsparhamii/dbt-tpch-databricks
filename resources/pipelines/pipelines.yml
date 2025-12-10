@@ -1,0 +1,18 @@
+resources:
+  pipelines:
+    tpch_pipeline:
+      name: tpch_pipeline
+      libraries:
+        - glob:
+            include: ../../src/tpch/**
+      schema: ${resources.schemas.tpch_gold.name}
+      photon: true
+      catalog: jparham_dbt
+      serverless: true
+      root_path: ../../src/tpch/
+      configuration:
+        src_catalog: "jparham_redshift"
+        src_schema: "tpch"
+        silver_schema: ${resources.schemas.tpch_silver.id}
+        gold_schema: ${resources.schemas.tpch_gold.id}
+
