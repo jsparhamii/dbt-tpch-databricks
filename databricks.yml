@@ -5,10 +5,21 @@ include:
   - resources/pipelines/*.yml
   - resources/**/*.yml
 
+variables:
+  catalog: 
+    default: jparham_dbt
+  schema_prefix: 
+    default: null
+  warehouse_id: 
+    default: null
+
 targets:
   dev:
     mode: development
     default: true
+    variables:
+      schema_prefix: "${workspace.current_user.short_name}"
+      warehouse_id: 4b9b953939869799
     workspace:
       host: https://e2-demo-field-eng.cloud.databricks.com
 

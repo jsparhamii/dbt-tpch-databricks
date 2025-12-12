@@ -1,0 +1,28 @@
+resources:
+  jobs:
+    dbt:
+      name: tpch_dbt_sdp
+      tasks:
+        - task_key: sdp-tpch-pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.tpch_pipeline.id}
+        - task_key: dbt-tpch
+          dbt_task:
+            project_directory: ../../
+            commands:
+              - dbt deps
+              - dbt run
+            warehouse_id: ${var.warehouse_id}
+            catalog: ${var.catalog}
+            schema: ${var.schema_prefix}
+            source: WORKSPACE
+          environment_key: dbt-default
+      queue:
+        enabled: true
+      environments:
+        - environment_key: dbt-default
+          spec:
+            dependencies:
+              - dbt-databricks>=1.0.0,<2.0.0
+            environment_version: "4"
+      performance_target: PERFORMANCE_OPTIMIZED
